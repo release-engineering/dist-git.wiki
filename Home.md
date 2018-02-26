@@ -1,6 +1,6 @@
-### Release 1.6 
+### Release 1.7 
 
-This is release is very interesting because it finally makes the dist-git package independent of any particular distro (most notably Fedora), which means you can easily use it for your own setups. Everything relevant can be toggled by configuration options. Let's see the default configuration file containing all the available options:
+This is release updates default configuration upon the [previous one](https://github.com/release-engineering/dist-git/wiki/release-1.6) by adding 'upload' section and moving the relevant options there. The default configuration file now looks like this:
 
 ```
 [dist-git]
@@ -12,18 +12,20 @@ gitroot_dir    = /var/lib/dist-git/git
 
 gitolite       = True
 grok           = True
+
+default_namespace = rpms
+
+[upload]
 fedmsgs        = True
 old_paths      = True
 nomd5          = True
-
-default_namespace = rpms
 ```
 
 The first two options `git_author_name` and `git_author_email` are used by `setup_git_package` script that sets up new DistGit repositories. It will read those options and use them to set `git.config.author` and `git.config.email` configuration variables in the created repository. Afterwards, the script will create an initial commit in the repository with those values set.
 
 Next two options `cache_dir` and `gitroot_dir` configure where your Git repositories are placed on your server and also where your lookaside cache (that stores source files) is placed. Note that default SELinux policy being shipped in `dist-git-selinux` subpackage is configured paticularly for these two default paths. To be able to change those settings, you will need to make a custom SELinux policy. Please, take an inspiration here: https://github.com/release-engineering/dist-git/tree/master/selinux.
 
-Next is `gitolite` (http://gitolite.com/gitolite/index.html), which is as system that enables you to do fine-grained access control upon your Git repos (e.g. branch-level access control). If you would like to use Gitolite, you can set this option to True (default) and `setup_git_package` will then setup Gitolite-specific update hook that invokes Gitolite code upon repository updates (pushes, tag and branch creations, etc.).
+Next is `gitolite` (http://gitolite.com/gitolite/index.html), which is a system that enables you to do fine-grained access control upon your Git repos (e.g. branch-level access control). If you would like to use Gitolite, you can set this option to True (default) and `setup_git_package` will then setup Gitolite-specific update hook that invokes Gitolite code upon repository updates (pushes, tag and branch creations, etc.).
 
 `grok` setting works similarly. When enabled `/usr/bin/grok-manifest` will be invoked upon receive events, which will automatically regenerate `manifest.js.gz` file in your main repodir. That file contains information about recent repository updates to make an effective mirroring possible. You can read a tutorial here: https://www.kernel.org/mirroring-kernelorg-repositories.html if you are interested.
 
