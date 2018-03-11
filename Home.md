@@ -1,6 +1,6 @@
 ### Release 1.7 
 
-This is release updates default configuration upon the [previous one](https://github.com/release-engineering/dist-git/wiki/release-1.6) by adding 'upload' section and moving the relevant options there. The default configuration file now looks like this:
+This release updates default configuration upon the [previous release 1.6](https://github.com/release-engineering/dist-git/wiki/release-1.6) by adding 'upload' section and moving the relevant options there. The default configuration file now looks like this:
 
 ```
 [dist-git]
