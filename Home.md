@@ -1,3 +1,5 @@
+# Release 1.8
+
 The most interesting change in this release is that there is now an option to disable packager group check for uploading. This is intended for other distros (that e.g. do not have the 'packager' group) to be able to use this package. You can set it in the `[upload]` section of `/etc/dist-git/dist-git.conf`:
 
 ```
