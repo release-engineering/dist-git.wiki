@@ -1,20 +1,11 @@
-# Release 1.8
+# Dist-git
 
-The most interesting change in this release is that there is now an option to disable packager group check for uploading. This is intended for other distros (that e.g. do not have the 'packager' group) to be able to use this package. You can set it in the `[upload]` section of `/etc/dist-git/dist-git.conf`:
+## Release Notes
 
-```
-[upload]
-disable_group_check = False
-```
-
-See default configuration file here: https://github.com/release-engineering/dist-git/blob/master/configs/dist-git/dist-git.conf
-
-The summary of changes:
-
--    fix python-grokmirror dep
--    add lookaside_dir option, deprecate cache_dir
--    defattr is not needed since rpm 4.2
--    add disable_group_check configuration option for upload script
--    remove link to outdated instructions
-
-
+* [1.16](Release-1.16) (2020-10-05) - garbage collection timer, fedora-messaging support, changes to requires 
+* 1.15 skipped
+* 1.14 (2020-05-21)
+* 1.13 (2020-05-21)
+* [1.8](Release-1.8)
+* [1.7](Release-1.7)
+* [1.6](Release-1.6)
