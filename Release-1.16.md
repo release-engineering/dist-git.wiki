@@ -7,8 +7,8 @@
 
 Following people contributed to this release:
 
-Michal Novotny
-Silvie Chlupova
-Pavel Raiskup
-Pierre-Yves Chibon 
-Jakub Kadlcik
+* Jakub Kadlcik
+* Michal Novotny
+* Pavel Raiskup
+* Pierre-Yves Chibon 
+* Silvie Chlupova
